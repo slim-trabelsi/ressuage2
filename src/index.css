@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #090d12;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes card-shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px) rotate(-0.8deg); }
+  36% { transform: translateX(8px) rotate(0.8deg); }
+  54% { transform: translateX(-6px) rotate(-0.4deg); }
+  72% { transform: translateX(6px) rotate(0.4deg); }
+  90% { transform: translateX(-2px); }
+}
+
+@keyframes card-success-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes wipe-sweep {
+  0% { transform: translateX(-115%) skewX(-12deg); opacity: 0; }
+  15% { opacity: 0.95; }
+  85% { opacity: 0.95; }
+  100% { transform: translateX(125%) skewX(-12deg); opacity: 0; }
+}
+
+@keyframes capillary-fill {
+  0% { stroke-dashoffset: 340; opacity: 0.2; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes bleed-halo {
+  0% { transform: scale(0.82); opacity: 0; }
+  45% { opacity: 0.78; }
+  100% { transform: scale(1.05); opacity: 0.92; }
+}
+
+@keyframes scan-sweep {
+  0% { transform: translateX(-120px); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(520px); opacity: 0; }
+}
+
+/* Realistic Gloved Technician Hand Gestures */
+@keyframes hand-spray-motion {
+  0% { transform: translate3d(210px, -110px, 0) rotate(12deg); opacity: 0; }
+  14% { transform: translate3d(45px, -14px, 0) rotate(-3deg); opacity: 1; }
+  38% { transform: translate3d(-75px, 6px, 0) rotate(4deg); opacity: 1; }
+  64% { transform: translate3d(60px, -6px, 0) rotate(-4deg); opacity: 1; }
+  84% { transform: translate3d(-15px, 4px, 0) rotate(2deg); opacity: 1; }
+  100% { transform: translate3d(200px, -100px, 0) rotate(10deg); opacity: 0; }
+}
+
+@keyframes hand-wipe-motion {
+  0% { transform: translate3d(-220px, 28px, 0) rotate(-8deg); opacity: 0; }
+  14% { transform: translate3d(-125px, 6px, 0) rotate(-3deg); opacity: 1; }
+  36% { transform: translate3d(95px, -4px, 0) rotate(5deg); opacity: 1; }
+  58% { transform: translate3d(-95px, 8px, 0) rotate(-4deg); opacity: 1; }
+  80% { transform: translate3d(130px, -2px, 0) rotate(6deg); opacity: 1; }
+  100% { transform: translate3d(250px, 24px, 0) rotate(10deg); opacity: 0; }
+}
+
+@keyframes hand-inspect-motion {
+  0% { transform: translate3d(-190px, 80px, 0) rotate(-10deg); opacity: 0; }
+  18% { transform: translate3d(-80px, 12px, 0) rotate(-4deg); opacity: 1; }
+  52% { transform: translate3d(70px, -8px, 0) rotate(3deg); opacity: 1; }
+  82% { transform: translate3d(0px, 0px, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(180px, 95px, 0) rotate(12deg); opacity: 0; }
+}
+
+.animate-card-shake {
+  animation: card-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-card-success {
+  animation: card-success-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-wipe-sweep {
+  animation: wipe-sweep 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-capillary {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation: capillary-fill 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-bleed-halo {
+  transform-origin: center;
+  animation: bleed-halo 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 1.85s ease-in-out forwards;
+}
+
+.animate-hand-spray {
+  animation: hand-spray-motion 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hand-wipe {
+  animation: hand-wipe-motion 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hand-inspect {
+  animation: hand-inspect-motion 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-shake,
+  .animate-card-success,
+  .animate-wipe-sweep,
+  .animate-capillary,
+  .animate-bleed-halo,
+  .animate-scan-sweep,
+  .animate-hand-spray,
+  .animate-hand-wipe,
+  .animate-hand-inspect {
+    animation-duration: 0.01ms !important;
+  }
+}
